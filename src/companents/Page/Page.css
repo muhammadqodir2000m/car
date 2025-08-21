@@ -1,0 +1,148 @@
+/* Universal stillar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    list-style: none;
+    text-decoration: none;
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Asosiy bo'lim stillari */
+.page {
+   background: linear-gradient(90deg, #312f2f, #181717); 
+    color: #fff;
+    padding: 100px 0;
+    font-family: Arial, sans-serif;
+}
+
+.page_container {
+    text-align: center;
+}
+
+.page_container h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.page_container p {
+    max-width: 700px;
+    margin: 0 auto 60px auto;
+    font-size: 16px;
+    color: #ccc;
+    line-height: 1.5;
+}
+
+/* Yangiliklar gridi */
+.page_list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* Yangilik kartochkasi stillari */
+.page_list > div {
+    background-color: #2a2a2a;
+    padding: 20px;
+    border-radius: 10px;
+    position: relative;
+    text-align: left;
+    transition: all 0.4s ease; /* Butun kartochka uchun silliq o'tish */
+    cursor: pointer;
+    
+    /* Animatsiya stillari */
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInSlideUp 0.8s ease-out forwards;
+}
+
+/* Har bir kartochkaga alohida animatsiya vaqti berish */
+.page_list > div:nth-child(1) { animation-delay: 0.7s; }
+.page_list > div:nth-child(2) { animation-delay: 0.8s; }
+.page_list > div:nth-child(3) { animation-delay: 0.9s; }
+
+/* Kartochka ustiga sichqoncha olib borilganda */
+.page_list > div:hover {
+    transform: translateY(-10px);
+    background-color: #333;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.page_list img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    transition: all 0.4s ease; /* Rasm uchun silliq o'tish */
+}
+
+/* Hoverda rasmni kattalashtirish */
+.page_list > div:hover img {
+    transform: scale(1.05);
+    filter: brightness(1.2);
+}
+
+.page_list h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    text-align: left;
+    display: inline-block;
+    transition: color 0.3s ease;
+}
+
+.page_list > div:hover h1 {
+    color: #ffcc00;
+}
+
+.page_list span {
+    font-size: 14px;
+    color: #ffcc00;
+    margin-left: 10px;
+    transition: color 0.3s ease;
+}
+
+.page_list > div:hover span {
+    color: #fff;
+}
+
+.page_list p {
+    font-size: 14px;
+    color: #999;
+    line-height: 1.5;
+    margin: 10px 0 0 0;
+    text-align: left;
+    transition: color 0.3s ease;
+}
+
+.page_list > div:hover p {
+    color: #ccc;
+}
+
+/* Animatsiya */
+@keyframes fadeInSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobil moslashuv */
+@media (max-width: 992px) {
+    .page_container h1 {
+        font-size: 36px;
+    }
+
+    .page_list {
+        grid-template-columns: 1fr;
+    }
+}

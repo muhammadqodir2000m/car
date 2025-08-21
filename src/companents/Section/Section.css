@@ -1,0 +1,177 @@
+/* Universal stillar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    list-style: none;
+    text-decoration: none;
+}
+.container {
+    max-width: 1200px;  
+    margin: 0 auto;    
+    padding: 0 20px;  
+}
+
+/* Asosiy bo'lim stillari */
+.section {
+     background: linear-gradient(90deg, #312f2f, #181717); 
+    color: #fff;
+    padding: 100px 0;
+    font-family: Arial, sans-serif;
+}
+
+.section_container {
+    text-align: center;
+}
+
+.section_container h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.section_container p {
+    max-width: 700px;
+    margin: 0 auto 60px auto;
+    font-size: 16px;
+    color: #ccc;
+    line-height: 1.5;
+}
+
+/* Grid stillari */
+.section_grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+/* Kartochkalar stillari */
+.section_card {
+    background-color: #2a2a2a;
+    padding: 30px;
+    border-radius: 10px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    
+    /* Animatsiya stillari */
+    opacity: 0;
+    transform: translateX(-50px);
+    /* Animatsiya davomiyligi 1.2s ga o'zgartirildi */
+    animation: fadeInSlideRight 1.2s ease-out forwards;
+}
+
+/* Har bir kartochkaga alohida, sekinroq animatsiya vaqti berish */
+.section_card:nth-child(1) { animation-delay: 0.2s; }
+.section_card:nth-child(2) { animation-delay: 0.4s; }
+.section_card:nth-child(3) { animation-delay: 0.6s; }
+.section_card:nth-child(4) { animation-delay: 0.8s; }
+
+/* Ikonka stillari */
+.card_icon {
+    font-size: 40px;
+    color: #ffcc00;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.section_card:hover .card_icon {
+    transform: scale(1.1);
+}
+
+.section_card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: #ffcc00;
+    transition: width 0.3s ease;
+}
+
+.section_card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.section_card:hover::after {
+    width: 100%;
+}
+
+.section_card h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.section_card p {
+    font-size: 14px;
+    color: #999;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Kartochka ichidagi tugma stillari */
+.card_btn {
+    background-color: #ffcc00;
+    color: #1a1a1a;
+    border: none;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.card_btn:hover {
+    background-color: #ff9900;
+    transform: scale(1.05);
+}
+
+/* Asosiy tugma stillari */
+.learn_more_btn {
+    background-color: #ffcc00;
+    color: #1a1a1a;
+    border: none;
+    padding: 15px 40px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.learn_more_btn:hover {
+    background-color: #ff9900;
+    transform: scale(1.05);
+}
+
+/* Animatsiya */
+@keyframes fadeInSlideRight {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Mobil moslashuv */
+@media (max-width: 992px) {
+    .section_container h1 {
+        font-size: 36px;
+    }
+
+    .section_grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,348 @@
+
+.about {
+    background: linear-gradient(90deg, #312f2f, #181717); 
+    color: #fff;
+    padding: 80px 0;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+ 
+.about_container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+
+.about_left_content {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    animation: fadeIn 1s ease-out forwards;
+}
+
+.about_list {
+    list-style: none;
+    padding: 0;
+    margin-top: 50px;
+}
+
+.about_list_item {
+    margin-bottom: 25px;
+    opacity: 0;
+    /* Elementlar pastdan yuqoriga silliq ko'tariladi */
+    transform: translateY(20px);
+    animation: slideInUp 0.8s ease-out forwards;
+}
+
+/* Har bir element uchun alohida animatsiya vaqti */
+.about_list_item:nth-child(1) { animation-delay: 1.5s; }
+.about_list_item:nth-child(2) { animation-delay: 1.6s; }
+.about_list_item:nth-child(3) { animation-delay: 1.7s; }
+.about_list_item:nth-child(4) { animation-delay: 1.8s; }
+.about_list_item:nth-child(5) { animation-delay: 1.9s; }
+.about_list_item:nth-child(6) { animation-delay: 2s; }
+.about_list_item:nth-child(7) { animation-delay: 2.1s; }
+
+
+.about_link {
+    font-size: 20px;
+    font-weight: 500;
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 0;
+    position: relative;
+    display: inline-block;
+    transition: all 0.3s ease-in-out;
+    letter-spacing: 2px;
+}
+
+/* Yorqin chiziq effekti */
+.about_link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 100%;
+    height: 2px;
+    background-color: #ffcc00;
+    box-shadow: 0 0 5px #ffcc00, 0 0 10px #ffcc00, 0 0 15px #ffcc00;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.about_link:hover::after {
+    transform: scaleX(1);
+}
+
+/* Hoverdagi matn effekti */
+.about_link:hover {
+    color: #ffcc00;
+    text-shadow: 0 0 5px #ffcc00, 0 0 10px #ffcc00;
+}
+.about_title h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideInUp 0.8s ease-out forwards;
+}
+
+.about_title p {
+    font-size: 20px;
+    color: #ccc;
+    line-height: 1.5;
+    margin-bottom: 40px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideInUp 0.8s ease-out 0.2s forwards;
+}
+
+.about_image_section {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.about_car_image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    opacity: 0;
+    transform: scale(0.9);
+    animation: fadeInScale 1.2s ease-out 0.5s forwards;
+}
+
+/* learn_more tugmasi uchun yangi stillar */
+.learn_more {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  position: absolute;
+  bottom: -50px; /* 30px pastga tushirish */
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: pointer;
+  width: fit-content;
+  padding: 12px 25px;
+  background: linear-gradient(90deg, #ffcc00, #ff9900); /* Chiroyli gradient fon */
+  border-radius: 50px;
+  box-shadow: 0 5px 20px rgba(255, 204, 0, 0.4); /* Soyasi bilan ajralib turadi */
+  transition: all 0.5s ease-in-out;
+  overflow: hidden;
+  z-index: 10;
+  opacity: 0;
+  animation: fadeInSlideUp 1s ease-out 1s forwards;
+}
+
+/* Hoverdagi animatsiyalar */
+.learn_more:hover {
+  transform: translateX(-50%) scale(1.05); /* Tugma kattalashadi */
+  box-shadow: 0 8px 25px rgba(255, 204, 0, 0.6);
+}
+
+/* "+" ikonkasiga dizayn */
+.learn_more_icon {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1a1a1a; /* Fon rangi bilan uyg'unlashgan rang */
+  border: 1px solid #1a1a1a;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.5s ease-in-out;
+}
+
+.learn_more:hover .learn_more_icon {
+  background-color: #1a1a1a;
+  color: #fff;
+  transform: rotate(360deg) scale(1.1); /* 360 daraja aylanadi va kattalashadi */
+  border-color: #fff;
+}
+
+/* "Узнать больше" matniga dizayn */
+.learn_more_text {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a; /* Fon rangi bilan uyg'unlashgan rang */
+  transition: all 0.5s ease-in-out;
+  
+}
+
+.learn_more:hover .learn_more_text {
+  color: #1a1a1a;
+}
+
+/* O'ng qism */
+.about_aside {
+    flex: 1;
+    padding-top: 100px;
+    opacity: 0;
+    transform: translateX(50px);
+    animation: slideInRight 1s ease-out 0.7s forwards;
+    text-align: right;
+}
+
+.aside_title {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.aside_line {
+    width: 80px;
+    height: 2px;
+    background-color: #ffcc00;
+    border: none;
+    margin-top: 5px;
+    transition: width 0.5s ease;
+    margin-left: auto;
+    margin-right: 32px;
+}
+
+.about_aside:hover .aside_line {
+    width: 100%;
+}
+
+.about_list {
+    list-style: none;
+    padding: 0;
+}
+
+.about_list_item {
+    margin-bottom: 15px;
+    opacity: 0;
+    transform: translateX(20px);
+    animation: slideInRightItem 0.5s ease-out forwards;
+}
+
+/* Ro'yxat elementlari uchun animatsiya vaqti */
+.about_list_item:nth-child(1) { animation-delay: 1s; }
+.about_list_item:nth-child(2) { animation-delay: 1.1s; }
+.about_list_item:nth-child(3) { animation-delay: 1.2s; }
+.about_list_item:nth-child(4) { animation-delay: 1.3s; }
+.about_list_item:nth-child(5) { animation-delay: 1.4s; }
+.about_list_item:nth-child(6) { animation-delay: 1.5s; }
+.about_list_item:nth-child(7) { animation-delay: 1.6s; }
+
+
+.about_link {
+    font-size: 18px;
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.about_link:hover {
+    color: #ffcc00;
+}
+
+/* Animatsiyalar */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeInSlideUp {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 20px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRightItem {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+/* Mobil moslashuv */
+@media (max-width: 992px) {
+    .about_container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .about_left_content {
+        gap: 20px;
+    }
+
+    .about_image_section {
+      position: static;
+      margin-top: 20px;
+    }
+
+    .about_car_image {
+      max-width: 90%;
+    }
+
+    .learn_more {
+      position: static;
+      transform: none;
+      margin-top: 20px;
+    }
+
+    .about_aside {
+        padding-top: 50px;
+        text-align: center;
+    }
+
+    .aside_line {
+        margin: 5px auto 20px auto;
+    }
+}

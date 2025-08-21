@@ -1,0 +1,278 @@
+/* ==================== Asosiy Navbar ==================== */
+
+.navbar {
+  background: linear-gradient(90deg, #101010, #535252); 
+  padding: 12px 0;
+  color: #ffffff;
+  font-family: 'Helvetica Neue', sans-serif;
+}
+
+.container {
+  width: 90%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.navbar_container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Chap qism (logo olib tashlandi) */
+.navbar_left {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+/* Chap logo o'chirilganligi uchun wrapper ni yashirish shart emas, chunki uni JSX dan olib tashladik */
+
+/* Menyu */
+.navbar_list {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar_list li {
+  position: relative;
+}
+
+.navbar_link {
+  text-decoration: none;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 6px 0;
+  position: relative;
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.navbar_link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #f2c94c, #d4b41a);
+  border-radius: 3px;
+  transition: width 0.4s ease, left 0.4s ease;
+}
+
+.navbar_link:hover {
+  color: #f2c94c;
+}
+
+.navbar_link:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+.navbar_link:active {
+  color: #d4b41a;
+  transform: translateY(2px);
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+/* ==================== Markaziy Logo (kattaroq) ==================== */
+
+.navbar_center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(-5px);
+}
+
+.main_logo {
+  width: 90px; /* Kattaroq qildik */
+}
+
+.logo_text {
+  font-size: 13px;
+  letter-spacing: 1px;
+  margin-top: 2px;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* ==================== O'ng qism ==================== */
+
+.navbar_actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Til almashtirish */
+
+.language_switcher {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.language_switcher:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.language_switcher:active {
+  transform: scale(0.96);
+  background-color: rgba(242, 201, 76, 0.15);
+  box-shadow: 0 0 0 2px rgba(242, 201, 76, 0.3);
+}
+
+.lang_flag {
+  width: 20px;
+  height: 14px;
+  border-radius: 2px;
+}
+
+.dropdown_icon {
+  font-size: 10px;
+}
+
+/* Qidiruv ikonka */
+
+.search_icon {
+  font-size: 18px;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* Kontakt tugma */
+
+.contact_button {
+  padding: 7px 18px;
+  border: 2px solid #f2c94c;
+  background-color: transparent;
+  color: #fff;
+  font-size: 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 
+    background-color 0.3s ease, 
+    color 0.3s ease,
+    box-shadow 0.2s ease,
+    transform 0.15s ease;
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.contact_button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(242,201,76,0.4) 10%, transparent 40%);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.4s ease;
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.contact_button:hover {
+  background: linear-gradient(45deg, #f2c94c, #d4b41a);
+  color: #000;
+  box-shadow: 0 0 8px 3px rgba(242, 201, 76, 0.7);
+}
+
+.contact_button:hover::before {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.contact_button:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 3px 5px rgba(0,0,0,0.3);
+  background: #d4b41a;
+  color: #000;
+}
+
+/* ==================== Mobil menyu toggle ==================== */
+
+.menu_toggle {
+  font-size: 26px;
+  display: none;
+  cursor: pointer;
+  color: #fff;
+  transition: transform 0.3s ease;
+}
+
+.menu_toggle:hover {
+  transform: scale(1.1);
+}
+
+/* ==================== Mobil menyu dizayni ==================== */
+
+.mobile_menu {
+  display: none;
+  flex-direction: column;
+  background-color: #111;
+  padding: 15px 20px;
+  border-top: 1px solid #222;
+  animation: slideDown 0.3s ease forwards;
+}
+
+.mobile_menu.open {
+  display: flex;
+}
+
+.mobile_menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.mobile_menu li {
+  margin-bottom: 12px;
+}
+
+.mobile_menu .navbar_link {
+  font-size: 16px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.mobile_menu .navbar_link:hover {
+  color: #f2c94c;
+}
+
+/* ==================== Animatsiya ==================== */
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== Responsivlik ==================== */
+
+@media (max-width: 768px) {
+  .navbar_list.desktop_only {
+    display: none;
+  }
+
+  .menu_toggle {
+    display: block;
+  }
+}

@@ -1,0 +1,294 @@
+/* Header bo'limi uchun asosiy konteyner */
+.header_wrapper {
+  background-color: #333; /* Rasm foniga mos keladigan rang */
+  padding: 80px 0;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  position: relative;
+  overflow: hidden;
+  height: 600px;
+}
+
+/* Fon rasmi uchun stil */
+.header_wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('../Header/images/moshin.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.5; /* Rasmni aniqroq qilish uchun opacity qiymati oshirildi */
+  z-index: 1;
+  animation: fadeInBackground 1.5s ease-in-out forwards;
+}
+
+/* Kontent uchun stil (matn va tugma) */
+.header_content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center; /* Kontentni markazga joylashtirish */
+  align-items: center;
+  height: 100%;
+  text-align: center; /* Matnni markazga joylashtirish */
+}
+
+/* Matn stillari */
+.header_title {
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideInUp 1.2s ease-out forwards; /* Yangi animatsiya */
+}
+
+.header_title span {
+  color: #ffcc00; /* Sariq rang */
+}
+
+.header_button {
+  display: inline-block;
+  background-color: transparent;
+  color: #fff;
+  border: 1px solid #ffcc00;
+  padding: 15px 30px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  margin-top: 30px;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideInUp 1.2s ease-out 0.4s forwards; /* Yangi animatsiya */
+}
+
+.header_button:hover {
+  background-color: #ffcc00;
+  color: #333;
+  transform: translateY(-2px);
+}
+
+/* Asosiy tugma stillari */
+.header_button {
+  --button-color: #ffcc00;
+  --bg-color: transparent;
+  --border-color: var(--button-color);
+
+  display: inline-block;
+  background-color: var(--bg-color);
+  color: #fff;
+  border: 1px solid var(--border-color);
+  padding: 15px 30px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  margin-top: 30px;
+  transition: all 0.5s ease-in-out;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Hoverdagi asosiy stillar */
+.header_button:hover {
+  color: #333;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Tugmaning ichki fon animatsiyasi */
+.header_button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background-color: var(--button-color);
+  transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Kubik bezier animatsiyasi */
+  z-index: -1;
+}
+
+.header_button:hover::before {
+  left: 0;
+}
+
+/* Tugmaning chekka animatsiyasi (o'ziga xosligi) */
+.header_button::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle, #fff, transparent);
+  border-radius: 50%;
+  opacity: 0;
+  transition: all 0.4s ease-out;
+}
+
+.header_button:hover::after {
+  transform: translate(160px, 40px);
+  opacity: 0.5;
+}
+/* Yangi animatsiyalar */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInBackground {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.5;
+  }
+}
+
+/* Mobil moslashuv */
+@media (max-width: 992px) {
+  .header_wrapper {
+    height: 400px;
+  }
+  .header_title {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header_title {
+    font-size: 30px;
+  }
+}
+
+
+
+/* Header bo'limi uchun asosiy konteyner */
+.header_wrapper {
+  background-color: #333; /* Rasm foniga mos keladigan rang */
+  padding: 80px 0;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  position: relative;
+  overflow: hidden;
+  height: 600px;
+}
+
+/* Orqa fon rasmi uchun stil */
+.header_wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('../Header/images/moshin.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.5;
+  z-index: 1;
+  animation: fadeInBackground 2s ease-in-out forwards; /* Yangi animatsiya */
+}
+
+/* Kontent uchun stil (matn va tugma) */
+.header_content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  text-align: center;
+}
+
+/* Matn stillari */
+.header_title {
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideInUp 1.2s ease-out forwards;
+}
+
+.header_title span {
+  color: #ffcc00; /* Sariq rang */
+}
+
+.header_button {
+  display: inline-block;
+  background-color: transparent;
+  color: #fff;
+  border: 1px solid #ffcc00;
+  padding: 15px 30px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  margin-top: 30px;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideInUp 1.2s ease-out 0.4s forwards;
+}
+
+.header_button:hover {
+  background-color: #ffcc00;
+  color: #333;
+  transform: translateY(-2px);
+}
+
+/* Animatsiyalar */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInBackground {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.5; /* Rasmni aniqligi */
+  }
+}
+
+/* Mobil moslashuv */
+@media (max-width: 992px) {
+  .header_wrapper {
+    height: 400px;
+  }
+  .header_title {
+    font-size: 40px;
+  }
+  .header_wrapper::before {
+    background-size: contain;
+    background-position: center top;
+  }
+}
+
+@media (max-width: 768px) {
+  .header_title {
+    font-size: 30px;
+  }
+}
